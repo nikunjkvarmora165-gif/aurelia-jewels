@@ -1,0 +1,439 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --color-obsidian: #0B0907;
+  --color-obsidian-soft: #13100C;
+  --color-obsidian-elevated: #1A1611;
+  --color-alabaster: #F3EDE2;
+  --color-alabaster-muted: #E6DDD0;
+  --color-ink: #181410;
+  --color-champagne: #D1AD62;
+  --color-champagne-light: #E8CF93;
+  --color-champagne-dark: #9D7E3A;
+  --color-ivory: #F4EFE6;
+  --color-parchment: #C5B9A5;
+  --color-burgundy: #4E1220;
+  --color-burgundy-deep: #250910;
+  --color-emerald: #0E3B2E;
+  --color-emerald-deep: #0A211A;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-obsidian);
+    color: var(--color-ivory);
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--color-obsidian);
+    color: var(--color-ivory);
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    outline-color: var(--color-champagne);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-champagne);
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle champagne-gold metallic sweep for primary CTAs */
+.btn-gold-shimmer {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(115deg, #c69f4f 0%, #dfc078 48%, #c09949 100%);
+  color: #0b0907;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-gold-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-120%) skewX(-18deg);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 250, 236, 0.45) 50%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.btn-gold-shimmer:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+.btn-gold-shimmer:hover::after {
+  animation: gold-sweep 750ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes gold-sweep {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(130%) skewX(-18deg);
+  }
+}
+
+/* Delicate diamond light glint over product frames on hover */
+.image-glint {
+  position: relative;
+  overflow: hidden;
+}
+
+.image-glint::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(-110%) skewX(-20deg);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 248, 228, 0.16) 50%,
+    transparent 100%
+  );
+  transition: opacity 250ms ease;
+}
+
+.group:hover .image-glint::before {
+  opacity: 1;
+  animation: gold-sweep 950ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Refined hairline gold rule shimmer */
+.hairline-gold {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(209, 173, 98, 0.5) 50%,
+    transparent 100%
+  );
+}
+
+/* Compositor-only scroll reveal transitions */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 650ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 650ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Gentle hero portrait settle on load */
+@keyframes portrait-settle {
+  0% {
+    opacity: 0.72;
+    transform: scale(1.045);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.hero-portrait-anim {
+  animation: portrait-settle 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Drawer and modal entrance animations */
+@keyframes slide-in-right {
+  0% {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes modal-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-drawer {
+  animation: slide-in-right 280ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-modal {
+  animation: modal-rise 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Delicate ambient diamond glints on dark obsidian stages */
+@keyframes diamond-twinkle {
+  0%,
+  100% {
+    opacity: 0.14;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.25);
+  }
+}
+
+.diamond-glint {
+  animation: diamond-twinkle var(--twinkle-duration, 4.2s) ease-in-out infinite;
+  animation-delay: var(--twinkle-delay, 0s);
+}
+
+/* Refined slow luxury editorial ticker */
+@keyframes luxury-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: luxury-marquee 38s linear infinite;
+}
+
+.marquee-wrap:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Smooth hero edition crossfade */
+.hero-edition-layer {
+  transition: opacity 760ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 1150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Slow, hypnotic Ken Burns breath on the active hero portrait */
+@keyframes ken-burns-soft {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.045) translate3d(-0.6%, -0.4%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.hero-ken-burns {
+  animation: ken-burns-soft 20s ease-in-out infinite;
+}
+
+/* Staggered silk rise for Hero editorial typography */
+@keyframes hero-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-stagger {
+  opacity: 0;
+  animation: hero-rise 850ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: var(--hero-delay, 0ms);
+}
+
+/* Ornamental gold hairline drawing entrance */
+@keyframes draw-line-x {
+  0% {
+    transform: scaleX(0);
+    opacity: 0.2;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+@keyframes draw-line-y {
+  0% {
+    transform: scaleY(0);
+    opacity: 0.2;
+  }
+  100% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.gold-line-x {
+  transform-origin: left center;
+  animation: draw-line-x 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: var(--line-delay, 200ms);
+}
+
+.gold-line-y {
+  transform-origin: top center;
+  animation: draw-line-y 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: var(--line-delay, 320ms);
+}
+
+/* Subtle pulsing scroll thread cue */
+@keyframes scroll-thread {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.9;
+  }
+  80% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+.scroll-thread-pulse {
+  animation: scroll-thread 2.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+/* Soft floating 4-point diamond star sparkle */
+@keyframes star-glint {
+  0%,
+  100% {
+    opacity: 0.1;
+    transform: scale(0.6) rotate(0deg);
+  }
+  50% {
+    opacity: 0.92;
+    transform: scale(1.1) rotate(18deg);
+  }
+}
+
+.diamond-star {
+  animation: star-glint var(--twinkle-duration, 5.2s) ease-in-out infinite;
+  animation-delay: var(--twinkle-delay, 0s);
+}
+
+/* Smooth rotating ornamental halo ring in Hero corner */
+@keyframes slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ornament-spin {
+  animation: slow-spin 55s linear infinite;
+}
+
+/* Soft panel content transition when switching tabs or expanding accordions */
+@keyframes panel-reveal {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-panel {
+  animation: panel-reveal 380ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Staggered scroll-in cascade for card grids */
+.reveal-stagger > * {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 680ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 680ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-stagger.is-visible > * {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-stagger.is-visible > *:nth-child(1) { transition-delay: 0ms; }
+.reveal-stagger.is-visible > *:nth-child(2) { transition-delay: 55ms; }
+.reveal-stagger.is-visible > *:nth-child(3) { transition-delay: 110ms; }
+.reveal-stagger.is-visible > *:nth-child(4) { transition-delay: 165ms; }
+.reveal-stagger.is-visible > *:nth-child(5) { transition-delay: 220ms; }
+.reveal-stagger.is-visible > *:nth-child(6) { transition-delay: 275ms; }
+.reveal-stagger.is-visible > *:nth-child(7) { transition-delay: 330ms; }
+.reveal-stagger.is-visible > *:nth-child(8) { transition-delay: 385ms; }
+.reveal-stagger.is-visible > *:nth-child(9) { transition-delay: 440ms; }
+.reveal-stagger.is-visible > *:nth-child(10) { transition-delay: 495ms; }
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal-item,
+  .reveal-stagger > *,
+  .hero-stagger {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .hero-portrait-anim,
+  .hero-ken-burns,
+  .gold-line-x,
+  .gold-line-y,
+  .scroll-thread-pulse,
+  .diamond-star,
+  .ornament-spin,
+  .animate-panel,
+  .animate-drawer,
+  .animate-modal,
+  .diamond-glint,
+  .marquee-track,
+  .btn-gold-shimmer:hover::after,
+  .group:hover .image-glint::before {
+    animation: none !important;
+  }
+}

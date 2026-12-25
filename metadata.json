@@ -1,0 +1,6 @@
+{
+  "name": "Aurelia Jewels",
+  "description": "Luxury Indian gold, certified diamond, bridal kundan, and 925 sterling silver fine jewellery crafted in Zaveri Bazaar, Mumbai.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
