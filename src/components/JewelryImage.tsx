@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Gem } from 'lucide-react';
+import { resolveAssetPath } from '../utils/assets';
 
 interface JewelryImageProps {
   src: string;
@@ -43,7 +44,7 @@ export function JewelryImage({
 
   return (
     <img
-      src={src}
+      src={resolveAssetPath(src)}
       alt={alt}
       loading={eager ? 'eager' : 'lazy'}
       referrerPolicy="no-referrer"
